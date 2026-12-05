@@ -1,0 +1,7 @@
+{
+  "name": "earth-os",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs"
+  }
+}

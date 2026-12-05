@@ -1,0 +1,17 @@
+# Query: globeRea
+# ContextLines: 1
+
+4 results - 1 file
+
+earth-os/frontend/src/App.tsx:
+   69    const [searchOpen, setSearchOpen] = useState(false)
+   70:   const [globeReady, setGlobeReady] = useState(false)
+   71  
+
+  128  
+  129:     setGlobeReady(true)
+  130  
+
+  313  
+  314:           {!globeReady && (
+  315              <div className="loading-screen">

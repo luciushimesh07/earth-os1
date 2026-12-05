@@ -1,0 +1,194 @@
+/* =========================================================
+   EARTH DIGITAL ATLAS
+   GLOBAL DESIGN FOUNDATION
+   ========================================================= */
+
+
+/* =========================================================
+   01. TYPOGRAPHY
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+
+/* =========================================================
+   02. DESIGN TOKENS
+   ========================================================= */
+
+:root {
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-monospace: 'DM Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  /* Ink (backgrounds) */
+  --ink-0: #02040b;
+  --ink-1: #050914;
+  --ink-2: #0a1122;
+  --ink-3: #111a33;
+
+  /* Text */
+  --color-text: #eef2ff;
+  --text-2: #aab4d0;
+  --text-3: #7480a3;
+
+  /* Lines */
+  --line: rgba(160, 185, 255, 0.13);
+  --line-strong: rgba(130, 165, 255, 0.34);
+
+  /* Accents: royal / atmospheric blue; red reserved for important states */
+  --blue: #4169ff;
+  --blue-hi: #8fa9ff;
+  --atmos: #6fb0ff;
+  --red: #e5384f;
+  --red-hi: #ff6b80;
+  --ok: #54e2bd;
+  --warn: #ffc66e;
+
+  /* Surfaces */
+  --glass: rgba(6, 10, 22, 0.74);
+  --glass-strong: rgba(6, 10, 22, 0.9);
+
+  /* Radius / spacing */
+  --r-1: 4px;
+  --r-2: 8px;
+  --r-3: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Motion: mechanical (decisive, no bounce) */
+  --ease-mech: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 560ms;
+
+  /* Kept for compatibility */
+  --color-background: var(--ink-1);
+  --color-selection: rgba(111, 176, 255, 0.3);
+  --color-focus: rgba(143, 169, 255, 0.9);
+  --scrollbar-thumb: rgba(110, 140, 230, 0.4);
+  --scrollbar-track: transparent;
+
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: dark;
+}
+
+
+/* =========================================================
+   03. GLOBAL RESET
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   04. DOCUMENT & APPLICATION STRUCTURE
+   ========================================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-width: 320px;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--ink-0);
+}
+
+
+/* =========================================================
+   05. FORM ELEMENTS & INTERACTIVE CONTROLS
+   ========================================================= */
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   06. ACCESSIBILITY & USER INTERACTION
+   ========================================================= */
+
+::selection {
+  background: var(--color-selection);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   07. SCROLLBAR SYSTEM
+   ========================================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(110, 140, 230, 0.4) var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: var(--scrollbar-thumb);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+
+/* =========================================================
+   08. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

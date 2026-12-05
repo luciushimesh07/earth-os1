@@ -1,0 +1,43 @@
+.vegetation-analytics-studio { --vas-green: #83c1a1; --vas-green-dim: rgba(107, 177, 141, .16); }
+.vegetation-analytics-studio .cas-brand-glyph { border-color: rgba(131, 193, 161, .32); color: #b6dec8; background: linear-gradient(145deg, rgba(89, 155, 112, .18), rgba(7, 13, 22, .28)); }
+.vegetation-analytics-studio .cas-source-stamp i { background: var(--vas-green); box-shadow: 0 0 0 3px rgba(131, 193, 161, .12); }
+.vegetation-analytics-studio .cas-back-to-layers:hover, .vegetation-analytics-studio .cas-focus-toggle:hover { border-color: rgba(131, 193, 161, .42); background: rgba(89, 155, 112, .12); }
+.vas-source-note { margin: 17px 0 0; padding: 10px 0; border-bottom: 1px solid var(--cas-line); color: #b6c5ba; font-size: 11px; line-height: 1.55; }
+.vas-chart-panel { position: relative; padding: 17px clamp(14px, 2vw, 28px) 12px; border: 1px solid rgba(211, 227, 249, .14); background: linear-gradient(145deg, rgba(17, 29, 39, .69), rgba(7, 14, 19, .72)); box-shadow: 0 18px 50px rgba(0, 0, 0, .18), 0 0 26px rgba(101, 169, 131, .06), inset 0 1px rgba(255, 255, 255, .045); -webkit-backdrop-filter: blur(15px); backdrop-filter: blur(15px); animation: cas-panel-in 320ms var(--cas-ease) both; }
+.vas-chart-panel::before { position: absolute; top: 0; right: 15%; left: 15%; height: 1px; background: linear-gradient(90deg, transparent, rgba(145, 207, 171, .32), transparent); content: ''; pointer-events: none; }
+.vas-chart-toolbar { display: flex; align-items: end; flex-wrap: wrap; gap: 14px; padding-bottom: 13px; border-bottom: 1px solid var(--cas-line); }
+.vas-chart-toolbar label { display: flex; flex-direction: column; gap: 6px; color: #aebbaE; font: 9px var(--font-monospace, monospace); letter-spacing: .09em; }
+.vas-chart-toolbar select { min-width: 170px; height: 34px; padding: 0 10px; border: 1px solid var(--cas-line); color: #e5ede8; background: rgba(5, 11, 17, .68); font: 12px var(--font-primary, Inter, sans-serif); letter-spacing: normal; }
+.vas-chart-title { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 19px 3px 6px; }
+.vas-chart-title h2 { margin: 0; color: #f0f5f0; font-size: clamp(20px, 1.8vw, 28px); font-weight: 450; letter-spacing: -.035em; }
+.vas-chart-title p { margin: 6px 0 0; color: #b2c1b5; font: 11px var(--font-monospace, monospace); }
+.vas-chart-title > span { color: #a8b9ad; font: 9px var(--font-monospace, monospace); letter-spacing: .09em; }
+.vas-chart-wrap { min-height: clamp(320px, 42vh, 510px); }
+.vas-plot { display: block; width: 100%; height: clamp(320px, 42vh, 510px); overflow: visible; animation: cas-chart-in 360ms var(--cas-ease) both; }
+.vas-plot path[fill="none"] { filter: drop-shadow(0 0 2px rgba(123, 190, 151, .19)); }
+.vas-grid-line { stroke: rgba(193, 211, 207, .14); stroke-width: 1; stroke-dasharray: 2 6; }
+.vas-axis-label { fill: #b8c7bf; font: 12px var(--font-monospace, monospace); }
+.vas-hover-line { stroke: rgba(224, 239, 229, .68); stroke-width: 1; stroke-dasharray: 3 4; pointer-events: none; }
+.vas-empty { min-height: 290px; display: grid; place-content: center; text-align: center; }
+.vas-empty strong { color: #cad9d0; font: 10px var(--font-monospace, monospace); letter-spacing: .09em; }
+.vas-empty p { color: #b4c2b8; font-size: 13px; line-height: 1.55; }
+.vas-ranking { max-height: 470px; overflow: auto; padding: 13px 3px; }
+.vas-rank-row { width: 100%; display: grid; grid-template-columns: 34px minmax(110px, 200px) minmax(80px, 1fr) 110px; align-items: center; gap: 12px; padding: 9px 7px; border: 0; border-bottom: 1px solid rgba(202, 218, 217, .09); color: #e0e9e3; background: transparent; text-align: left; cursor: pointer; }
+.vas-rank-row:hover { background: rgba(105, 169, 133, .08); }
+.vas-rank-row > span { color: #9eafa5; font: 10px var(--font-monospace, monospace); }
+.vas-rank-row > strong { font-size: 12px; font-weight: 450; }
+.vas-rank-row > i { height: 5px; background: rgba(211, 225, 220, .13); }
+.vas-rank-row > i b { display: block; height: 100%; }
+.vas-rank-row > em { color: #d0dfd5; font: 10px var(--font-monospace, monospace); text-align: right; }
+.vas-dashboard-chart { padding: 6px 12px; }
+.vas-dashboard-chart .vas-chart-wrap { min-height: 200px; }
+.vas-dashboard-chart .vas-plot { height: 210px; }
+
+@media (max-width: 760px) {
+  .vas-chart-panel { padding: 12px; }
+  .vas-chart-toolbar { gap: 10px; }
+  .vas-chart-toolbar select { min-width: 135px; max-width: 44vw; }
+  .vas-chart-wrap { min-height: 300px; }
+  .vas-plot { height: 300px; }
+  .vas-axis-label { font-size: 13px; }
+}

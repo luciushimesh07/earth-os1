@@ -1,0 +1,242 @@
+/* Shared interaction finish: precise motion, restrained glow, and layer tint. */
+:root {
+  --ease-mech: cubic-bezier(.76, 0, .24, 1);
+  --ease-out: cubic-bezier(.18, .72, .22, 1);
+  --dur-1: 140ms;
+  --dur-2: 280ms;
+  --dur-3: 460ms;
+}
+
+.earth-app {
+  --surface-edge: color-mix(in srgb, var(--accent) 24%, var(--line));
+}
+
+.earth-app :is(button, a, input, select, textarea) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.earth-app :is(button, a, input, select, textarea):focus-visible {
+  outline: 1px solid color-mix(in srgb, var(--accent) 82%, white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 17%, transparent);
+}
+
+.earth-app button:active:not(:disabled) {
+  translate: 0 1px;
+}
+
+.topnav {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 42%),
+    linear-gradient(180deg, rgba(3, 6, 14, .9), rgba(3, 6, 14, .54));
+  transition: background var(--dur-3) var(--ease-mech);
+}
+
+.brand-icon {
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--accent) 13%, transparent),
+    0 0 24px color-mix(in srgb, var(--accent) 9%, transparent);
+  transition: color var(--dur-2) var(--ease-mech), border-color var(--dur-2) var(--ease-mech),
+    box-shadow var(--dur-3) var(--ease-mech);
+}
+
+.stage-title h2 {
+  animation: mech-title-lock 520ms var(--ease-mech) both;
+}
+
+@keyframes mech-title-lock {
+  from { opacity: 0; clip-path: inset(0 0 0 14px); transform: translateX(7px); }
+  to { opacity: 1; clip-path: inset(0); transform: translateX(0); }
+}
+
+.sheet {
+  border-color: var(--surface-edge);
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--accent) 9%, transparent), transparent 38%),
+    linear-gradient(145deg, rgba(8, 12, 24, .84), rgba(5, 8, 17, .9));
+  box-shadow: 0 28px 72px rgba(0, 0, 0, .48),
+    inset 0 1px 0 rgba(255, 255, 255, .055),
+    0 0 28px color-mix(in srgb, var(--accent) 5%, transparent);
+  transition: transform var(--dur-3) var(--ease-mech), opacity var(--dur-2) var(--ease-mech),
+    border-color var(--dur-3) var(--ease-mech), box-shadow var(--dur-3) var(--ease-mech),
+    background var(--dur-3) var(--ease-mech), visibility 0s linear 0s;
+}
+
+.sheet-head {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.sheet-head::after {
+  content: '';
+  position: absolute;
+  right: 18px;
+  bottom: 0;
+  left: 18px;
+  height: 1px;
+  transform: scaleX(.18);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 18%, transparent) 48%, transparent);
+  transition: transform var(--dur-3) var(--ease-mech), opacity var(--dur-2) ease;
+}
+
+.earth-app[data-sheet='open'] .sheet-head::after { transform: scaleX(1); }
+.earth-app[data-sheet='closed'] .sheet-head::after { opacity: 0; }
+
+.sheet::before,
+.sheet::after { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 40%, transparent)); }
+
+.sheet-pane:not([hidden]) {
+  animation: mech-pane-engage 340ms var(--ease-mech) both;
+}
+
+.earth-app[data-historical='active'] .nav-search { visibility: hidden; }
+.historical-loading { position: absolute; z-index: 15; inset: var(--nav-h,64px) 0 0; display: grid; place-items: center; color: var(--text-2); background: rgba(2,4,11,.9); font: 10px var(--font-monospace); letter-spacing: .16em; }
+
+@keyframes mech-pane-engage {
+  from { opacity: 0; clip-path: inset(0 0 0 9px); transform: translateX(5px); }
+  to { opacity: 1; clip-path: inset(0); transform: translateX(0); }
+}
+
+.sheet-tabs button {
+  position: relative;
+  transition: color var(--dur-1) ease, letter-spacing var(--dur-2) var(--ease-mech);
+}
+
+.sheet-tabs button.is-active { letter-spacing: .015em; }
+.sheet-tab-indicator { box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 65%, transparent); }
+
+.selected-location-context {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--accent) 31%, var(--line));
+  border-left-color: var(--accent);
+  background: linear-gradient(105deg, color-mix(in srgb, var(--accent) 11%, transparent), rgba(10, 16, 36, .48) 72%);
+  animation: context-seat 360ms var(--ease-mech) both;
+}
+
+.selected-location-context::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  opacity: .8;
+}
+
+.selected-location-context-copy > span,
+.selected-location-context > a { color: color-mix(in srgb, var(--accent) 72%, white); }
+
+@keyframes context-seat {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dock-track {
+  border-color: var(--surface-edge);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 34%),
+    rgba(5, 8, 17, .84);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .04);
+  transition: border-color var(--dur-3) var(--ease-mech), box-shadow var(--dur-3) var(--ease-mech);
+}
+
+.dock-atlas { border-color: var(--surface-edge); }
+.dock-stack-toggle.is-active {
+  color: #fff;
+  border-color: color-mix(in srgb, var(--accent) 72%, white);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 20%, transparent), rgba(5, 8, 17, .9));
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--accent) 8%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.dock-stack-glyph { display: grid; gap: 3px; width: 19px; }
+.dock-stack-glyph i { display: block; height: 3px; border: 1px solid currentColor; border-radius: 1px; opacity: .78; }
+.dock-stack-glyph i:nth-child(2) { width: 14px; margin-left: 3px; }
+.dock-stack-toggle.is-active .dock-stack-glyph i { background: color-mix(in srgb, var(--accent) 42%, transparent); opacity: 1; }
+.dock-indicator { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 18%, transparent)); }
+.dock-item.selected .layer-icon { transform: translateY(-1px); }
+.dock-item.in-stack:not(.selected) { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 75%); }
+.dock-item.in-stack:not(.selected) .layer-dot { background: color-mix(in srgb, var(--accent) 65%, white); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 14%, transparent); }
+.dock-item.in-stack:not(.selected) .layer-icon { color: color-mix(in srgb, var(--accent) 68%, white); }
+.atlas-item.in-stack:not(.is-active) { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%); }
+.atlas-item.in-stack .atlas-state { color: color-mix(in srgb, var(--accent) 78%, white); }
+.atlas-header-actions { display: flex; align-items: center; gap: 12px; }
+.atlas-stack-action { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 3px; background: rgba(5, 8, 17, .68); color: var(--text-2); font: 9px var(--font-monospace); letter-spacing: .09em; transition: color var(--dur-2) var(--ease-mech), border-color var(--dur-2) var(--ease-mech), background var(--dur-2) var(--ease-mech); }
+.atlas-stack-action:hover, .atlas-stack-action.is-active { color: #fff; border-color: color-mix(in srgb, var(--accent) 66%, white); background: color-mix(in srgb, var(--accent) 13%, rgba(5, 8, 17, .8)); }
+.atlas-stack-action .dock-stack-glyph { width: 15px; }
+.atlas-stack-hint { margin: 8px 0 0; color: var(--text-3); font-size: 12px; }
+.dock-ruler { opacity: .48; }
+
+.nav-search,
+.search-results,
+.river-map-legend,
+.dock-atlas,
+.dock-track,
+.sheet-handle {
+  border-color: color-mix(in srgb, var(--accent) 18%, var(--line));
+}
+
+.nav-search:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 66%, white);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent),
+    0 8px 24px rgba(0, 0, 0, .2);
+}
+
+.dock-item:focus-visible,
+.nav-item:focus-visible,
+.atlas-item:focus-visible { outline-offset: -3px; }
+
+.earth-app :is(.air-panel, .carbon-panel, .vegetation-panel, .weather-outlook, .water-layer-panel) {
+  animation: panel-data-ready 300ms var(--ease-mech) both;
+}
+
+@keyframes panel-data-ready {
+  from { opacity: .72; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.earth-app :is(.air-feed.is-live, .carbon-live, .veg-archive-status, .wx-live-chip) {
+  transition: color var(--dur-2) var(--ease-mech), border-color var(--dur-2) var(--ease-mech),
+    background var(--dur-2) var(--ease-mech);
+}
+
+.earth-app :is(.carbon-country, .veg-country, .search-results button, .atlas-item) {
+  transition-timing-function: var(--ease-mech);
+}
+
+.layer-stack-summary {
+  position: relative;
+  margin: 0 0 20px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--line));
+  border-radius: var(--r-2);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 7%, rgba(6, 10, 20, .92)), rgba(6, 10, 20, .8));
+  box-shadow: inset 0 1px rgba(255,255,255,.035), 0 14px 38px rgba(0,0,0,.12);
+}
+.layer-stack-summary::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+.layer-stack-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 13px; }
+.layer-stack-heading .section-heading { margin: 0; color: color-mix(in srgb, var(--accent) 76%, white); }
+.layer-stack-heading > div > p:last-child { margin: 5px 0 0; color: var(--text-3); font-size: 11px; }
+.stack-live-indicator { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; color: var(--ok); font: 9px var(--font-monospace); letter-spacing: .1em; }
+.stack-live-indicator i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 9px currentColor; }
+.layer-stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.layer-stack-card { min-width: 0; padding: 11px; border: 1px solid var(--line); border-radius: 4px; background: rgba(3, 6, 14, .48); color: var(--text-2); text-align: left; transition: border-color var(--dur-2) var(--ease-mech), background var(--dur-2) var(--ease-mech), transform var(--dur-2) var(--ease-mech); }
+.layer-stack-card:hover { border-color: color-mix(in srgb, var(--accent) 52%, var(--line)); transform: translateY(-1px); }
+.layer-stack-card.is-focused { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, rgba(3, 6, 14, .62)); }
+.layer-stack-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.layer-stack-card-top > span { overflow: hidden; color: #fff; font-size: 11px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+.layer-stack-card-top small { flex-shrink: 0; color: var(--text-3); font: 8px var(--font-monospace); letter-spacing: .08em; }
+.layer-stack-card > strong { display: block; min-height: 30px; margin: 8px 0; color: var(--text-2); font-size: 11px; font-weight: 450; line-height: 1.45; }
+.layer-stack-focus { display: flex; justify-content: space-between; padding-top: 7px; border-top: 1px solid var(--line); color: color-mix(in srgb, var(--accent) 76%, white); font: 8px var(--font-monospace); letter-spacing: .1em; }
+.layer-stack-note { display: block; margin-top: 10px; color: var(--text-3); font-size: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-title h2,
+  .sheet-pane:not([hidden]),
+  .selected-location-context,
+  .layer-stack-card,
+  .earth-app :is(.air-panel, .carbon-panel, .vegetation-panel, .weather-outlook, .water-layer-panel) {
+    animation: none !important;
+  }
+}
